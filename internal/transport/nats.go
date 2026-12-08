@@ -56,7 +56,7 @@ func ConnectNats(cfg SessionConfig) (*nats.Conn, error) {
 		nats.Token(cfg.AccessToken),
 		// Match plugNMeet 2.5.7+ ACL: server only allows _INBOX.<roomId>.<userId>.>
 		// (client ConnectNats.ts inboxPrefix). Default random inbox is denied.
-		nats.InboxPrefix(fmt.Sprintf("_INBOX.%s.%s", cfg.RoomID, cfg.UserID)),
+		nats.CustomInboxPrefix(fmt.Sprintf("_INBOX.%s.%s", cfg.RoomID, cfg.UserID)),
 		nats.Name(name),
 		nats.NoEcho(),
 		nats.PingInterval(10 * time.Second),
